@@ -32,7 +32,8 @@
     <div class="hero-box">
       <p class="eyebrow">APSC 169 design project &middot; Team 1 &middot; Fall 2026</p>
       <h1>Backup water that protects the source</h1>
-      <p class="tagline">In 2026 the Okanagan hit its highest drought level and orchards lost most of their water. We designed an on-farm backup irrigation system that keeps fruit trees alive through water cuts, and that physically cannot drain its pond below a safe level for the ecosystem.</p>
+      <p class="tagline">In 2026 the Okanagan hit its highest drought level and orchards lost most of their water. Our team designed an on-farm backup irrigation system that keeps fruit trees alive through water cuts, and that physically cannot drain its pond below a safe level for the ecosystem.</p>
+      <p class="tagline" style="margin-bottom:0"><b>My role:</b> I wrote Reports 3, 4 and 5, which took the project from 25 sketches to a selected concept, three tested prototypes and a 24-week build plan. I also made the project video.</p>
     </div>
     <div class="stats">
       <div class="stat"><div class="num">35&ndash;42 days</div><div class="label">of backup through 2026-level 70% water cuts (target: 30)</div></div>
@@ -150,7 +151,7 @@
   <div class="wrap">
     <p class="eyebrow">How: from 25 ideas to a tested design</p>
     <h2>Every prototype broke something, and every fix changed the design</h2>
-    <p class="lede">The design did not start as a pond and a pump. It started as 25 sketches, and the top-scoring idea in our decision matrix was not the one we built.</p>
+    <p class="lede">The design did not start as a pond and a pump. It started as 25 sketches, and the top-scoring idea in my decision matrix was not the one we chose.</p>
 
     <div class="timeline">
 
@@ -158,12 +159,23 @@
         <div class="dot">1</div>
         <div class="step-head">
           <h3>Ideate: C-Sketch</h3>
-          <p class="kicker">We brainstormed alone, then ran five rounds of C-Sketch, each person building on the last person's drawing.</p>
+          <p class="kicker">In studio, the four of us brainstormed alone, then ran five rounds of C-Sketch, each person building on the last person's drawing. For Report 3 I redrew the sheets, sorted the 25 ideas into 11 concepts and screened them against our requirements.</p>
         </div>
         <div class="grid-2">
           <figure class="fig">
-            <div class="media-slot">Image or GIF slot: scans of the five C-Sketch sheets, Round 1 to Round 5.<br>Save as images/c-sketch.gif</div>
-            <figcaption><b>Five rounds of C-Sketch.</b> Each round added a layer: water supply, early-warning sensors, drip lines, a hydroponic option, then safeguards such as an automatic pump stop.</figcaption>
+            <div class="btn-row" role="group" aria-label="C-Sketch rounds">
+              <button class="btn on" data-round="1">1</button>
+              <button class="btn" data-round="2">2</button>
+              <button class="btn" data-round="3">3</button>
+              <button class="btn" data-round="4">4</button>
+              <button class="btn" data-round="5">5</button>
+            </div>
+            <div class="sketch-stage">
+              <img id="sketch-img" class="paper tall" src="images/csketch-1.png" width="800" height="1155" alt="C-Sketch Round 1: reliable water supply. Pond, intake, pump, shut-off valve, storage tank and field.">
+              <span class="round-tag" id="sketch-tag">ROUND 1 / 5</span>
+            </div>
+            <figcaption id="sketch-cap"><b>Round 1: reliable water supply.</b> Pond, intake, pump, shut-off valve, storage tank and field. New features in blue.</figcaption>
+            <figcaption style="margin-top:.4rem">Step through the rounds. Each one adds a layer to the last; Round 5 became concept A+. Redrawn from the team's studio sheets (Report 3, Figure 3.2).</figcaption>
           </figure>
           <figure class="fig">
             <div class="funnel" aria-label="Funnel: 25 ideas, 11 concepts, 8 shortlisted plus 1 integrated, 1 selected">
@@ -181,7 +193,7 @@
         <div class="dot">2</div>
         <div class="step-head">
           <h3>Decide: the matrix said drip, the requirement said no</h3>
-          <p class="kicker">Smart drip irrigation won our weighted decision matrix. But drip only <i>reduces</i> demand. Requirement R1, our must-have, is to supply water once a farm's supply is cut. Try it: change the weights, then apply the R1 gate.</p>
+          <p class="kicker">I scored 9 concepts on 5 weighted criteria. Smart drip irrigation won. But drip only <i>reduces</i> demand, and requirement R1, our must-have, is to supply water once a farm's supply is cut. So I added R1 as a pass/fail gate and tested the result against two other weightings. Try it: change the weights, then apply the R1 gate.</p>
         </div>
         <div class="fig">
           <div class="btn-row" role="group" aria-label="Weighting presets">
@@ -209,7 +221,7 @@
         <div class="dot">3</div>
         <div class="step-head">
           <h3>Prototype 1: controller code</h3>
-          <p class="kicker">Our riskiest assumption: can software reliably stop the pump at the reserve line? We wrote the control logic and ran 12 test cases against it. Cost: $0.</p>
+          <p class="kicker">The riskiest assumption: can cheap, noisy sensors and software reliably stop the pump at the reserve line? I wrote the control logic in Python and 12 test cases, each tied to a requirement, then ran it against a noisy pond-level signal. Cost: $0.</p>
         </div>
         <div class="grid-2">
           <figure class="fig">
@@ -231,13 +243,23 @@
             </div>
           </div>
         </div>
+        <div class="grid-2" style="margin-top:1.25rem">
+          <figure class="fig">
+            <img class="paper" src="images/p1-pump-cycling.png" width="1200" height="640" loading="lazy" alt="Two plots of pond level over 7 days. Top, iteration 1: level hovers at the 1.20 m minimum with 47 pump starts. Bottom, iteration 2: two long pump runs, always stopping above the line.">
+            <figcaption><b>Why the hysteresis fix mattered.</b> A week of simulated pond level. Version 1 (top): noise around the 1.20 m line caused 47 pump starts, some below the minimum. Version 2 (bottom): 2 longer runs that always stop above it, about 95% fewer starts.</figcaption>
+          </figure>
+          <figure class="fig">
+            <img class="paper tall" src="images/control-flowchart.png" width="1200" height="1421" loading="lazy" alt="Control flowchart: read sensors; if readings invalid, pump off with fault alert; if operator off, pump off; open drip valve below 75% field capacity; pump only if authorized, quality OK and pond above 1.20 m; write alerts with reasons.">
+            <figcaption><b>The final control logic.</b> Every cycle checks sensors first, then the operator switch, then irrigation, then whether pumping is allowed. Every stop writes an alert that says why.</figcaption>
+          </figure>
+        </div>
       </div>
 
       <div class="step">
         <div class="dot">4</div>
         <div class="step-head">
           <h3>Prototypes 2 and 3: modelling the water</h3>
-          <p class="kicker">We simulated the farm's water day by day, first the supply on its own, then supply, tank and controller together.</p>
+          <p class="kicker">I built a day-by-day water-balance model of a 1 ha orchard: first the pond supply on its own (Prototype 2), then pond, tank, drip zones and the Prototype 1 controller together, through a 60-day dry spell with a heat wave (Prototype 3).</p>
         </div>
         <div class="grid-2">
           <figure class="fig">
@@ -249,13 +271,23 @@
             <figcaption><b>Prototype 3: the tank was wasting the farm's water.</b> A 30 m³ tank refilled to 90% overflowed 498&ndash;584 m³, about a fifth of the farm's own allocation. A 50 m³ tank that refills only between 30% and 40% wasted 0&ndash;5 m³.</figcaption>
           </figure>
         </div>
+        <div class="grid-2" style="margin-top:1.25rem">
+          <figure class="fig">
+            <img class="paper" src="images/p2-pond-volume.png" width="1200" height="570" loading="lazy" alt="Pond volume over a 60-day dry spell. Drip reaches the 3,000 cubic metre minimum on day 46, sprinkler on day 30. Dotted first-iteration lines that ignore evaporation last longer.">
+            <figcaption><b>Prototype 2 model output.</b> Pond volume through a dry spell. Drip reaches the reserve on day 46, sprinkler on day 30. My first model ignored evaporation (dotted lines) and overstated how long the pond lasts; iteration 2 added it.</figcaption>
+          </figure>
+          <figure class="fig">
+            <img class="paper" src="images/p3-daily-results.png" width="1200" height="932" loading="lazy" alt="Three stacked plots over 60 days comparing iteration 1 and the selected design: pond volume, farm supply lost to tank overflow (iteration 1 climbs to about 500 cubic metres, selected stays near zero), and daily minimum soil water.">
+            <figcaption><b>Prototype 3 model output.</b> Top: pond volume. Middle: farm water lost to tank overflow, about 500 m³ in iteration 1 against near zero in the selected design. Bottom: driest soil reading each day. Shaded: the 7-day heat wave.</figcaption>
+          </figure>
+        </div>
       </div>
 
       <div class="step">
         <div class="dot">5</div>
         <div class="step-head">
           <h3>Stress test: this year's real water cuts</h3>
-          <p class="kicker">I reran our model against 2026's actual 70% cuts: ten random weather runs of 60 days, each with a 7-day heat wave. The original dugout fell short of our 30-day target in three of ten runs, so we deepened it.</p>
+          <p class="kicker">I reran our model against 2026's actual 70% cuts: ten random weather runs of 60 days, each with a 7-day heat wave. The original dugout fell short of our 30-day target in three of ten runs, so I resized it in the final design.</p>
         </div>
         <figure class="fig">
           <canvas id="rerun-chart" width="980" height="300" aria-label="First crop-stress day by run: original dugout 29 to 34 days, deepened dugout 35 to 42 days, against a 30 day target"></canvas>
@@ -317,7 +349,7 @@
         <!-- Replace the slot with:
         <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/VIDEO_ID" title="Team 1 project video" allowfullscreen></iframe></div> -->
         <div class="media-slot">Video slot: embed the Team 1 project video (YouTube, unlisted).</div>
-        <figcaption><b>Team 1 project video.</b> Blender animation following water from the dugout to the roots, then the pump stopping at the reserve line.</figcaption>
+        <figcaption><b>Team 1 project video, which I made.</b> A Blender animation that follows water from the dugout to the roots, then shows the pump stopping at the reserve line.</figcaption>
       </figure>
       <figure class="fig">
         <div class="media-slot">Image or GIF slot: Blender render of the pump stopping at the minimum-level marker, with the "PUMP STOPPED: DUGOUT AT MINIMUM LEVEL" alert.<br>Save as images/pump-stop.gif</div>
@@ -348,13 +380,30 @@
 
     <div class="panel" style="margin-top:2.5rem">
       <div class="panel-title">My contribution</div>
-      <p>I wrote all of Report 5, the stage that turned a tested concept into a plan someone could build:</p>
+      <p>The C-Sketch rounds were a team exercise in studio. After that I wrote Reports 3, 4 and 5 and made the video.</p>
+      <h3>Report 3: choosing a concept</h3>
+      <ul style="margin:0 0 1rem;padding-left:1.2rem">
+        <li><b>Ideation synthesis.</b> Redrew the five C-Sketch rounds and grouped 25 ideas into 11 concepts, A to K.</li>
+        <li><b>Screening and selection.</b> Built the weighted decision matrix, added the R1 pass/fail gate when the top scorer could not supply water, and combined three concepts into A+.</li>
+        <li><b>Sensitivity analysis.</b> Re-scored under two other weightings to check the choice did not depend on my weights.</li>
+      </ul>
+      <h3>Report 4: three prototypes</h3>
+      <ul style="margin:0 0 1rem;padding-left:1.2rem">
+        <li><b>Prototype 1, controller.</b> Wrote the control logic and 12 requirement-based tests in Python. Found and fixed a sensor fault that would over-water a wet field, and pump cycling below the reserve.</li>
+        <li><b>Prototype 2, supply model.</b> Modelled pond volume through a dry spell. Added evaporation in the second iteration, then tested how sensitive the result is to evaporation, supply, reserve level and drip efficiency.</li>
+        <li><b>Prototype 3, integrated simulation.</b> Ran pond, tank, drip and controller together. This found the overflow that wasted a fifth of the farm's water and set the final 50 m³ tank and 30&ndash;40% refill band.</li>
+      </ul>
+      <h3>Report 5: a plan someone could build</h3>
       <ul style="margin:0 0 1rem;padding-left:1.2rem">
         <li><b>Implementation plan.</b> Broke the pilot into 13 tasks with roles and dependencies, and ran the critical path analysis that showed licensing, not construction, sets the finish date.</li>
         <li><b>System analysis.</b> Mapped 19 elements and 5 feedback loops, which explained why the demand-only concepts could not be selected and why the reserve safeguard has to be absolute.</li>
         <li><b>Life-cycle sustainability assessment.</b> Followed the system from materials to end of life and found its hotspots: pump energy, evaporation from the open dugout, and drip tubing replacement.</li>
         <li><b>Inclusivity assessment.</b> Identified 8 groups the design could exclude and the response for each, from bilingual icon alerts and an offline controller to setting the reserve level with the Syilx Okanagan Nation before the licence application.</li>
         <li><b>Model rerun.</b> Reran our supply model against 2026's real cuts, which showed the original dugout fell short and led to deepening it to 6,000 m³.</li>
+      </ul>
+      <h3>The video</h3>
+      <ul style="margin:0 0 1rem;padding-left:1.2rem">
+        <li>Wrote the script and built the Blender animation that explains the design to a non-engineering audience.</li>
       </ul>
       <p style="margin:0;color:var(--gray);font-size:.9rem">Team 1, APSC 169 L2J: Geith Amum, Sadra Rahimyzadeh, Luke Olson, Abrar Tajwar Mashud.</p>
     </div>

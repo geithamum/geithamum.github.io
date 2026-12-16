@@ -261,3 +261,27 @@ hbars("tank-chart", [
     (f ? `<div class="g-float" style="left:${pct(es + d)};width:${pct(f)}"></div>` : "") +
     `</div></div>`).join("");
 })();
+
+/* ---------- C-Sketch round stepper ---------- */
+(function () {
+  const img = document.getElementById("sketch-img");
+  if (!img) return;
+  const ROUNDS = [
+    ["Round 1: reliable water supply", "Pond, intake, pump, shut-off valve, storage tank and field."],
+    ["Round 2: early drought warning", "Adds a controller, a source water-level sensor and a weather feed."],
+    ["Round 3: conservation and allocation", "Adds drip lines along the crop rows."],
+    ["Round 4: food during shortages", "Adds an optional hydroponics module."],
+    ["Round 5: ecological and operational safeguards", "Adds a minimum source threshold, automatic pump stop, flow meter, leak detection and manual override."]
+  ];
+  const tag = document.getElementById("sketch-tag"), cap = document.getElementById("sketch-cap");
+  const btns = document.querySelectorAll("[data-round]");
+  ROUNDS.forEach((_, i) => { const p = new Image(); p.src = `images/csketch-${i + 1}.png`; });
+  function show(n) {
+    img.src = `images/csketch-${n}.png`;
+    img.alt = `C-Sketch ${ROUNDS[n - 1][0]}. ${ROUNDS[n - 1][1]}`;
+    tag.textContent = `ROUND ${n} / 5`;
+    cap.innerHTML = `<b>${ROUNDS[n - 1][0]}.</b> ${ROUNDS[n - 1][1]} New features in blue.`;
+    btns.forEach(b => b.classList.toggle("on", +b.dataset.round === n));
+  }
+  btns.forEach(b => b.addEventListener("click", () => show(+b.dataset.round)));
+})();
