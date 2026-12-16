@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About Me | Geith Amum ePortfolio</title>
+  <meta name="claude:search" content="A three-page engineering student ePortfolio in a retro pixel style with red, black and gray panels: an About Me page, a single-page design project entry with interactive charts, and a video reflection page. Projects include a drought backup irrigation system and a static fire test datalogger.">
+  <meta name="description" content="Engineering ePortfolio of Geith Amum, UBC Okanagan.">
+  <meta name="robots" content="noindex">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="inner">
+    <a class="brand" href="index.html">GEITH AMUM</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="index.html" aria-current="page">About me</a>
+      <a href="project.html">Design project</a>
+      <a href="reflection.html">Reflection</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- ============ Intro ============ -->
+  <section class="hero">
+    <div class="hero-box about-hero">
+      <!-- Replace with: <img class="headshot" src="images/headshot.jpg" alt="Geith Amum"> -->
+      <div class="media-slot square" style="width:240px;max-width:100%">Headshot<br>images/headshot.jpg</div>
+      <div>
+        <p class="eyebrow">Engineering student &middot; UBC Okanagan</p>
+        <h1>Hi, I'm Geith.</h1>
+        <div class="todo" style="margin-bottom:1.25rem">One or two sentences: who you are and what kind of engineer you want to be.</div>
+        <a class="cta" href="project.html">See my design project</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Bio ============ -->
+  <section>
+    <div class="grid-2">
+      <div class="panel">
+        <div class="panel-title">Why engineering</div>
+        <div class="todo">Write 2 short paragraphs in your own words. The rubric asks specifically <b>why you chose engineering</b>, plus your background and learning journey. A specific moment or project beats a general statement. Where are you from, what got you building things, and what has first year changed about how you think?</div>
+      </div>
+      <div class="panel">
+        <div class="panel-title">Where I'm headed</div>
+        <div class="todo">2&ndash;4 sentences: which engineering discipline you're aiming for, the kind of problems you want to work on, and one concrete near-term goal (a co-op, a design team, a skill).</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Skills ============ -->
+  <section>
+    <div class="panel">
+      <div class="panel-title">Skills</div>
+      <div class="todo" style="margin-bottom:1.25rem">Drawn from your project work. Delete any you did not do, and add your own.</div>
+      <div class="grid-3">
+        <div>
+          <h3>Design</h3>
+          <div class="chips">
+            <span class="chip">Critical path scheduling</span>
+            <span class="chip">Systems mapping</span>
+            <span class="chip">Life-cycle assessment</span>
+            <span class="chip">Inclusive design</span>
+          </div>
+        </div>
+        <div>
+          <h3>Technical</h3>
+          <div class="chips">
+            <span class="chip">Simulation and modelling</span>
+            <span class="chip">Analog front-end design</span>
+            <span class="chip">Sensor interfacing</span>
+            <span class="chip">Noise and error analysis</span>
+          </div>
+        </div>
+        <div>
+          <h3>Professional</h3>
+          <div class="chips">
+            <span class="chip">Technical writing</span>
+            <span class="chip">Stakeholder analysis</span>
+            <span class="chip">Teamwork</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Projects ============ -->
+  <section>
+    <p class="eyebrow">Work</p>
+    <h2>Projects</h2>
+    <div class="grid-2">
+      <a class="card project-card" href="project.html">
+        <h3>Drought backup irrigation</h3>
+        <p class="meta">APSC 169 &middot; team design project &middot; Fall 2026</p>
+        <p>A backup irrigation system for Okanagan orchards that keeps trees alive through water cuts without draining its pond below a safe ecological level: 35&ndash;42 days of backup under 2026-level cuts.</p>
+        <p style="margin:0"><b>Read the project &gt;&gt;</b></p>
+      </a>
+      <div class="card project-card">
+        <h3>Closing the tritium fuel gap for fusion energy</h3>
+        <p class="meta">APSC 176 &middot; research proposal &middot; Fall 2026</p>
+        <div class="todo">Add a 2-sentence summary of the research question and a link to a PDF if you're comfortable sharing it.</div>
+      </div>
+    </div>
+
+    <div class="card project-card" style="margin-top:1.25rem">
+      <h3>Static fire datalogger: universal sensor port</h3>
+      <p class="meta">[Team or club] &middot; Fall 2026</p>
+      <div class="grid-2">
+        <div>
+          <p>A 10-channel datalogger for static fire tests. Every port takes either a 4-wire load cell or a 3-pin pressure transducer, through the same connector, and the firmware works out which one is plugged in.</p>
+          <ul style="padding-left:1.2rem;margin:0 0 1rem">
+            <li><b>One range for both sensors.</b> A programmable-gain amp (G = 1 or 100) puts a 20 mV load cell and a 4.5 V transducer inside the same &plusmn;5 V ADC range.</li>
+            <li><b>Auto-detect.</b> Each port powers up at 5 V and reads its signal: about 0.5 V means a transducer, near 0 V an unloaded bridge, no current means nothing is plugged in.</li>
+            <li><b>Noise budget.</b> Dropping the 24 V fault case cut input protection to 100 &Omega;, so the resistors add 0.5% noise instead of 5%.</li>
+            <li><b>Cable limit.</b> Copper drift sets a 13 m limit on 24 AWG extensions before sense wires are needed.</li>
+          </ul>
+          <div class="todo">Add your role, a photo of the board or test stand, and a repo link if there is one.</div>
+        </div>
+        <figure class="diagram">
+          <svg viewBox="0 0 360 400" role="img" aria-label="Signal chain for one port: sensor, M12 connector, protection, programmable gain amp, anti-alias filter, AD7606 ADC; excitation at off, 5 or 10 volts" font-family="Verdana, sans-serif" font-size="12">
+            <defs><marker id="sc-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ba0319"/></marker></defs>
+            <g fill="none" stroke="#ba0319" stroke-width="4">
+              <path d="M110 58V78" marker-end="url(#sc-a)"/><path d="M110 120V140" marker-end="url(#sc-a)"/>
+              <path d="M110 182V202" marker-end="url(#sc-a)"/><path d="M110 244V264" marker-end="url(#sc-a)"/>
+              <path d="M110 306V326" marker-end="url(#sc-a)"/>
+            </g>
+            <g fill="none" stroke="#aaaaaa" stroke-width="2" stroke-dasharray="5 4">
+              <path d="M290 120V99H200"/><path d="M290 120V223H200"/><path d="M290 160V347H200"/>
+            </g>
+            <g stroke="#aaaaaa" stroke-width="3">
+              <rect x="20" y="16" width="180" height="42" fill="#3a3a3a"/>
+              <rect x="20" y="78" width="180" height="42" fill="#000"/>
+              <rect x="20" y="140" width="180" height="42" fill="#000"/>
+              <rect x="20" y="202" width="180" height="42" fill="#ba0319"/>
+              <rect x="20" y="264" width="180" height="42" fill="#000"/>
+              <rect x="20" y="326" width="180" height="42" fill="#810311"/>
+              <rect x="235" y="120" width="110" height="40" fill="#000"/>
+            </g>
+            <g fill="#fff" text-anchor="middle">
+              <text x="110" y="34" font-weight="700">Load cell or</text><text x="110" y="50">pressure transducer</text>
+              <text x="110" y="96" font-weight="700">5-pin M12</text><text x="110" y="112">auto-ID on pin 5</text>
+              <text x="110" y="158" font-weight="700">100 &#937; + ESD clamps</text><text x="110" y="174">input protection</text>
+              <text x="110" y="220" font-weight="700">Digital-PGA in-amp</text><text x="110" y="236">G = 1 or 100</text>
+              <text x="110" y="282" font-weight="700">RC anti-alias</text><text x="110" y="298">filter</text>
+              <text x="110" y="344" font-weight="700">AD7606 ADC</text><text x="110" y="360">&#177;5 V range, x2</text>
+              <text x="290" y="137" font-weight="700">Firmware</text><text x="290" y="152" font-size="11">detect + set</text>
+            </g>
+            <text x="20" y="392" fill="#aaaaaa" font-size="11">Red: signal path for each of the 10 ports. Dashed: control.</text>
+          </svg>
+          <figcaption><b>One port's signal chain,</b> drawn from my universal sensor port design. Excitation is programmable at off, 5 V or 10 V with readback; firmware sets excitation and gain after detecting the sensor.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Interests + contact ============ -->
+  <section>
+    <div class="grid-2">
+      <div class="panel">
+        <div class="panel-title">Outside class</div>
+        <div class="todo">2&ndash;3 sentences on hobbies or interests that explain what motivates you. Tie at least one back to engineering if it fits naturally.</div>
+      </div>
+      <div class="panel">
+        <div class="panel-title">Contact</div>
+        <div class="todo">Say what you're looking for (co-op, design team, research) and add a LinkedIn link and an email you're happy to publish. This page is public, so leave your student number off.</div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p style="margin:0">Geith Amum &middot; APSC 169 ePortfolio &middot; UBC Okanagan</p>
+  </div>
+</footer>
+
+</body>
+</html>

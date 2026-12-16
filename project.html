@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Drought Backup Irrigation | Geith Amum ePortfolio</title>
+  <meta name="description" content="APSC 169 design project: a backup irrigation system for Okanagan orchards that never draws its source below a safe ecological level.">
+  <meta name="robots" content="noindex">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="inner">
+    <a class="brand" href="index.html">GEITH AMUM</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="index.html">About me</a>
+      <a href="project.html" aria-current="page">Design project</a>
+      <a href="reflection.html">Reflection</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<!-- ============ HERO: the outcome first ============ -->
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-box">
+      <p class="eyebrow">APSC 169 design project &middot; Team 1 &middot; Fall 2026</p>
+      <h1>Backup water that protects the source</h1>
+      <p class="tagline">In 2026 the Okanagan hit its highest drought level and orchards lost most of their water. We designed an on-farm backup irrigation system that keeps fruit trees alive through water cuts, and that physically cannot drain its pond below a safe level for the ecosystem.</p>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="num">35&ndash;42 days</div><div class="label">of backup through 2026-level 70% water cuts (target: 30)</div></div>
+      <div class="stat"><div class="num">25%</div><div class="label">less irrigation water than the sprinklers it replaces</div></div>
+      <div class="stat"><div class="num">12 / 12</div><div class="label">controller safety tests passed (first version: 6 / 12)</div></div>
+      <div class="stat"><div class="num">0 hours</div><div class="label">pumping below the ecological reserve (first version: ~36 h/week)</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WHY ============ -->
+<section id="why">
+  <div class="wrap">
+    <div class="grid-2">
+      <div class="panel">
+        <div class="panel-title">Why: the objective</div>
+        <h2>A dry year costs a harvest. Losing the trees costs a decade.</h2>
+        <p>In May 2026 the Okanagan started the growing season at <b>Drought Level 5</b>. By June, Greater Vernon farmers could use only <b>30%</b> of their remaining water. Fruit trees take about <b>ten years</b> to replace, so a farm that loses its trees loses a decade of income.</p>
+        <p>Pumping more water from somewhere else just moves the harm onto streams and fish. Three groups pull against each other: farmers who need water, water managers who need fair allocation, and the Syilx Okanagan Nation and environmental groups who need fish flows protected.</p>
+        <div class="change" style="margin-bottom:0"><div class="after"><b>Our need statement</b>Irrigated farms need a reliable, efficient backup water supply during drought, one that never draws its source below a safe ecological level.</div></div>
+      </div>
+      <figure class="fig">
+        <div class="media-slot">Image slot: still from the team video's opening shot (dry orchard and pond with exposed banks).<br>Save as images/drought.jpg</div>
+        <figcaption><b>The problem.</b> 2026 drought conditions in the Okanagan. Sources: Okanagan Basin Water Board drought bulletin (May 28, 2026); Kelowna Capital News (July 10, 2026).</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WHAT: final design ============ -->
+<section id="design">
+  <div class="wrap">
+    <p class="eyebrow">What: the final design</p>
+    <h2>Store spring runoff, deliver it at the roots, stop at the line</h2>
+    <p class="lede">Click any part of the system to see what it does.</p>
+
+    <div class="grid-2" style="margin-top:1.25rem">
+      <figure class="fig system">
+        <svg viewBox="0 0 560 330" role="img" aria-label="System diagram: dugout, intake and pump, flow meter, tank, drip lines and controller" font-family="Verdana, sans-serif">
+          <defs>
+            <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ba0319"/></marker>
+          </defs>
+          <path d="M150 250 L205 250" stroke="#ba0319" stroke-width="6" fill="none" marker-end="url(#arr)"/>
+          <path d="M265 250 L300 250" stroke="#ba0319" stroke-width="6" fill="none" marker-end="url(#arr)"/>
+          <path d="M355 250 L380 250 L380 185" stroke="#ba0319" stroke-width="6" fill="none" marker-end="url(#arr)"/>
+          <path d="M435 115 L480 115 L480 70" stroke="#ba0319" stroke-width="6" fill="none" marker-end="url(#arr)"/>
+          <path d="M235 135 L95 215" stroke="#aaaaaa" stroke-dasharray="6 5" stroke-width="2" fill="none"/>
+          <path d="M290 95 L440 50" stroke="#aaaaaa" stroke-dasharray="6 5" stroke-width="2" fill="none"/>
+          <path d="M245 135 L235 228" stroke="#aaaaaa" stroke-dasharray="6 5" stroke-width="2" fill="none"/>
+
+          <g class="part" data-part="dugout" tabindex="0" role="button" aria-label="Dugout">
+            <ellipse cx="85" cy="255" rx="70" ry="38" fill="#810311" stroke="#aaaaaa" stroke-width="3"/>
+            <line x1="25" y1="262" x2="145" y2="262" stroke="#ffffff" stroke-width="2" stroke-dasharray="6 3"/>
+            <text x="85" y="248" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">Dugout</text>
+            <text x="85" y="280" text-anchor="middle" font-size="10" fill="#ffffff">reserve line</text>
+          </g>
+          <g class="part" data-part="pump" tabindex="0" role="button" aria-label="Intake and pump">
+            <rect x="205" y="228" width="60" height="44" fill="#000000" stroke="#aaaaaa" stroke-width="3"/>
+            <text x="235" y="246" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">Intake</text>
+            <text x="235" y="262" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">+ pump</text>
+          </g>
+          <g class="part" data-part="meter" tabindex="0" role="button" aria-label="Flow meter">
+            <rect x="300" y="228" width="55" height="44" fill="#000000" stroke="#aaaaaa" stroke-width="3"/>
+            <text x="327" y="246" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">Flow</text>
+            <text x="327" y="262" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">meter</text>
+          </g>
+          <g class="part" data-part="tank" tabindex="0" role="button" aria-label="Covered tank">
+            <rect x="335" y="80" width="100" height="105" fill="#810311" stroke="#aaaaaa" stroke-width="3"/>
+            <rect x="335" y="80" width="100" height="14" fill="#aaaaaa"/>
+            <text x="385" y="135" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">Covered</text>
+            <text x="385" y="152" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">tank 50 m³</text>
+          </g>
+          <g class="part" data-part="drip" tabindex="0" role="button" aria-label="Drip lines and soil sensors">
+            <rect x="440" y="20" width="110" height="50" fill="#ba0319" stroke="#aaaaaa" stroke-width="3"/>
+            <text x="495" y="42" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">Drip lines +</text>
+            <text x="495" y="58" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">soil sensors</text>
+          </g>
+          <g class="part" data-part="controller" tabindex="0" role="button" aria-label="Controller">
+            <rect x="200" y="85" width="90" height="50" fill="#3a3a3a" stroke="#aaaaaa" stroke-width="3"/>
+            <text x="245" y="115" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">Controller</text>
+          </g>
+          <text x="20" y="320" font-size="11" fill="#aaaaaa">Red: water. Dashed: sensor and control signals.</text>
+        </svg>
+        <figcaption><b>System overview.</b> Water flows left to right; the controller reads the sensors and decides when the pump may run.</figcaption>
+      </figure>
+
+      <div>
+        <div class="card part-info" id="part-info" aria-live="polite">
+          <h3>Select a part</h3>
+          <p style="margin:0">Each part of the diagram has a plain-language explanation and its engineering spec.</p>
+        </div>
+        <div class="audience" style="margin-top:1.25rem">
+          <span class="tag">In plain terms</span>
+          <p style="margin:0">Think of it as a farm's savings account for water. A pond on the farm fills with snowmelt every spring. When the region cuts the farm's water in summer, a pump moves pond water to a tank, and drip lines carry it straight to each tree's roots. A small computer only lets the pump run when the soil is dry and the pond has water to spare. Part of the pond is always left for nature, and no one can switch the pump back on below that line.</p>
+        </div>
+        <div class="audience eng" style="margin-top:1.25rem">
+          <span class="tag">For engineers</span>
+          <table class="spec">
+            <tr><td>Site</td><td>1 ha Okanagan orchard</td></tr>
+            <tr><td>Storage</td><td>6,000 m³ dugout, 2.4 m deep; 60% held as reserve</td></tr>
+            <tr><td>Transfer</td><td>Screened intake, 4.6 m³/h pump, flow meter</td></tr>
+            <tr><td>Buffer</td><td>50 m³ covered tank, refill band 30&ndash;40%</td></tr>
+            <tr><td>Delivery</td><td>Drip, 90% application efficiency (sprinkler 67.5%)</td></tr>
+            <tr><td>Peak demand</td><td>67.8 m³/day (sprinkler 90.4 m³/day)</td></tr>
+            <tr><td>Control</td><td>Median of 3 soil sensors per zone; hard stop at reserve, restart at +0.10 m</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ HOW: iterations ============ -->
+<section id="process">
+  <div class="wrap">
+    <p class="eyebrow">How: from 25 ideas to a tested design</p>
+    <h2>Every prototype broke something, and every fix changed the design</h2>
+    <p class="lede">The design did not start as a pond and a pump. It started as 25 sketches, and the top-scoring idea in our decision matrix was not the one we built.</p>
+
+    <div class="timeline">
+
+      <div class="step">
+        <div class="dot">1</div>
+        <div class="step-head">
+          <h3>Ideate: C-Sketch</h3>
+          <p class="kicker">We brainstormed alone, then ran five rounds of C-Sketch, each person building on the last person's drawing.</p>
+        </div>
+        <div class="grid-2">
+          <figure class="fig">
+            <div class="media-slot">Image or GIF slot: scans of the five C-Sketch sheets, Round 1 to Round 5.<br>Save as images/c-sketch.gif</div>
+            <figcaption><b>Five rounds of C-Sketch.</b> Each round added a layer: water supply, early-warning sensors, drip lines, a hydroponic option, then safeguards such as an automatic pump stop.</figcaption>
+          </figure>
+          <figure class="fig">
+            <div class="funnel" aria-label="Funnel: 25 ideas, 11 concepts, 8 shortlisted plus 1 integrated, 1 selected">
+              <div style="width:100%">25 ideas</div>
+              <div style="width:78%">11 concepts</div>
+              <div style="width:62%">8 + 1 integrated</div>
+              <div style="width:34%">1 selected</div>
+            </div>
+            <figcaption><b>Converging.</b> Similar ideas merged into 11 concepts (A to K), screened to 8. We then scored an integrated concept, A+, that combined three of them.</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="dot">2</div>
+        <div class="step-head">
+          <h3>Decide: the matrix said drip, the requirement said no</h3>
+          <p class="kicker">Smart drip irrigation won our weighted decision matrix. But drip only <i>reduces</i> demand. Requirement R1, our must-have, is to supply water once a farm's supply is cut. Try it: change the weights, then apply the R1 gate.</p>
+        </div>
+        <div class="fig">
+          <div class="btn-row" role="group" aria-label="Weighting presets">
+            <button class="btn on" data-preset="base">Base weights</button>
+            <button class="btn" data-preset="s1">Water scarcity</button>
+            <button class="btn" data-preset="s2">Low-cost rural</button>
+            <button class="btn" id="r1-toggle" aria-pressed="false" style="margin-left:auto">Apply R1 gate</button>
+          </div>
+          <div class="matrix-controls" id="weights"></div>
+          <div class="bars" id="bars"></div>
+          <div class="legend">
+            <span style="--c:var(--gray)">Weighted score /100</span>
+            <span style="--c:var(--dim)">Fails R1: cannot supply water</span>
+            <span style="--c:var(--red)">Selected: highest score that meets R1</span>
+          </div>
+          <figcaption><b>Interactive weighted decision matrix</b> (scores 1&ndash;5 from Report 3). The demand-only concepts fail R1 under any weights. In every weighting we tested, A+ stays the best concept that can deliver water; only a weighting dominated by cost and feasibility lets rainwater capture overtake it. Drip (C) and monitoring (E) were built into A+ instead of discarded.</figcaption>
+        </div>
+        <div class="change">
+          <div class="before"><b>Before</b>Pick the top-scoring concept: smart drip, 84/100.</div>
+          <div class="after"><b>After</b>Pick A+ (70/100): a backup supply with drip and monitoring built in. Drip alone still leaves the farm 28 m³/day short; a month of July roof rainwater covers a fifth of one day's demand.</div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="dot">3</div>
+        <div class="step-head">
+          <h3>Prototype 1: controller code</h3>
+          <p class="kicker">Our riskiest assumption: can software reliably stop the pump at the reserve line? We wrote the control logic and ran 12 test cases against it. Cost: $0.</p>
+        </div>
+        <div class="grid-2">
+          <figure class="fig">
+            <div class="test-grid" id="test-grid" aria-label="12 controller test cases"></div>
+            <div class="btn-row" style="margin-top:1rem">
+              <button class="btn on" data-ver="1">Version 1</button>
+              <button class="btn" data-ver="2">Version 2</button>
+            </div>
+            <figcaption><b>Controller test results.</b> <span id="test-caption">Version 1 passed 6 of 12 tests.</span></figcaption>
+          </figure>
+          <div>
+            <div class="change" style="flex-direction:column;margin-top:0">
+              <div class="before"><b>Found</b>One failed soil sensor could make it water an already wet field.</div>
+              <div class="after"><b>Fixed</b>Use the median of three sensors per zone, so one bad reading is outvoted.</div>
+            </div>
+            <div class="change" style="flex-direction:column">
+              <div class="before"><b>Found</b>Sensor noise made the pump flicker on and off at the line, pumping below the reserve about 36 hours a week.</div>
+              <div class="after"><b>Fixed</b>A hard stop at the line, with restart only 0.10 m above it (hysteresis). Below-reserve pumping: 0 hours.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="dot">4</div>
+        <div class="step-head">
+          <h3>Prototypes 2 and 3: modelling the water</h3>
+          <p class="kicker">We simulated the farm's water day by day, first the supply on its own, then supply, tank and controller together.</p>
+        </div>
+        <div class="grid-2">
+          <figure class="fig">
+            <canvas id="demand-chart" width="460" height="230" aria-label="Peak daily demand: sprinkler 90.4, drip 67.8 cubic metres per day"></canvas>
+            <figcaption><b>Prototype 2: drip stretches the same water.</b> Peak demand for 1 ha falls from 90.4 to 67.8 m³/day. In every simulated scenario, drip made the same backup last a third to a half longer than sprinklers.</figcaption>
+          </figure>
+          <figure class="fig">
+            <canvas id="tank-chart" width="460" height="230" aria-label="Water wasted by tank overflow: 30 cubic metre tank 498 to 584, 50 cubic metre tank 0 to 5"></canvas>
+            <figcaption><b>Prototype 3: the tank was wasting the farm's water.</b> A 30 m³ tank refilled to 90% overflowed 498&ndash;584 m³, about a fifth of the farm's own allocation. A 50 m³ tank that refills only between 30% and 40% wasted 0&ndash;5 m³.</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="dot">5</div>
+        <div class="step-head">
+          <h3>Stress test: this year's real water cuts</h3>
+          <p class="kicker">I reran our model against 2026's actual 70% cuts: ten random weather runs of 60 days, each with a 7-day heat wave. The original dugout fell short of our 30-day target in three of ten runs, so we deepened it.</p>
+        </div>
+        <figure class="fig">
+          <canvas id="rerun-chart" width="980" height="300" aria-label="First crop-stress day by run: original dugout 29 to 34 days, deepened dugout 35 to 42 days, against a 30 day target"></canvas>
+          <figcaption><b>Days until the first crop-stress day, by weather run.</b> Gray: original 5,000 m³ dugout (29&ndash;34 days; hollow = misses target). Red: deepened 6,000 m³, 2.4 m dugout (35&ndash;42 days). Dashed line: our 30-day target.</figcaption>
+        </figure>
+        <div class="change">
+          <div class="before"><b>Before</b>5,000 m³ dugout: misses 30 days in 3 of 10 runs.</div>
+          <div class="after"><b>After</b>6,000 m³ dugout, 2.4 m deep: 35&ndash;42 days in all 10 runs.</div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="dot">6</div>
+        <div class="step-head">
+          <h3>System analysis: why supply beats saving</h3>
+          <p class="kicker">I mapped the drought as a system of 19 linked parts. It shows why the demand-only ideas lose once restrictions cut supply, and why the reserve safeguard is a requirement, not a feature: without it, backup pumping just moves the damage from the stream to the pond.</p>
+        </div>
+        <figure class="fig diagram">
+          <svg viewBox='0 70 760 440' role='img' aria-label='System map: 19 elements linked by causal arrows; the design adds dugout volume, backup pumping, drip efficiency and storage investment' font-size='11.5' font-family='Verdana, sans-serif'><defs><marker id='cl-arr' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='6' markerHeight='6' orient='auto-start-reverse'><path d='M0 0L10 5L0 10z' fill='#aaaaaa'/></marker></defs><g fill='none' stroke='#aaaaaa' stroke-width='1.25'><path d='M180 100H216' marker-end='url(#cl-arr)'/><path d='M356 100H392' marker-end='url(#cl-arr)'/><path d='M532 100H568' marker-end='url(#cl-arr)'/><path d='M110 117V155' marker-end='url(#cl-arr)'/><path d='M110 189V227' marker-end='url(#cl-arr)'/><path d='M110 299V261' stroke-dasharray='5 4' marker-end='url(#cl-arr)'/><path d='M216 316H180' marker-end='url(#cl-arr)'/><path d='M286 333V371' marker-end='url(#cl-arr)'/><path d='M286 117V155' stroke-dasharray='5 4' marker-end='url(#cl-arr)'/><path d='M356 172H392' stroke-dasharray='5 4' marker-end='url(#cl-arr)'/><path d='M410 155L340 117' stroke-dasharray='5 4' marker-end='url(#cl-arr)'/><path d='M462 189V227' marker-end='url(#cl-arr)'/><path d='M286 189V227' marker-end='url(#cl-arr)'/><path d='M180 237H216' marker-end='url(#cl-arr)'/><path d='M216 251H180' stroke-dasharray='5 4' marker-end='url(#cl-arr)'/><path d='M356 244H392' marker-end='url(#cl-arr)'/><path d='M346 227L402 189' stroke-dasharray='5 4' marker-end='url(#cl-arr)'/><path d='M455 261V299' marker-end='url(#cl-arr)'/><path d='M469 299V261' stroke-dasharray='5 4' marker-end='url(#cl-arr)'/><path d='M346 371L402 333' stroke-dasharray='5 4' marker-end='url(#cl-arr)'/><path d='M462 333V371' marker-end='url(#cl-arr)'/><path d='M522 371L578 333' marker-end='url(#cl-arr)'/><path d='M638 333V371' marker-end='url(#cl-arr)'/><path d='M708 380H724V244H708' marker-end='url(#cl-arr)'/><path d='M708 100H740V396H708' marker-end='url(#cl-arr)'/><path d='M578 261L522 299' marker-end='url(#cl-arr)'/><path d='M522 443L578 405' marker-end='url(#cl-arr)'/><path d='M638 405V496H24V244H40' marker-end='url(#cl-arr)'/></g><g font-size='12' font-weight='600' fill='#aaaaaa' text-anchor='middle'><text x='198' y='93'>+</text><text x='374' y='93'>+</text><text x='550' y='93'>+</text><text x='120' y='140'>+</text><text x='120' y='212'>+</text><text x='120' y='284'>−</text><text x='198' y='309'>+</text><text x='296' y='356'>+</text><text x='296' y='140'>−</text><text x='374' y='165'>−</text><text x='364' y='148'>−</text><text x='472' y='212'>+</text><text x='296' y='212'>+</text><text x='198' y='230'>+</text><text x='198' y='266'>−</text><text x='374' y='237'>+</text><text x='362' y='203'>−</text><text x='444' y='284'>+</text><text x='480' y='284'>−</text><text x='362' y='347'>−</text><text x='472' y='356'>+</text><text x='540' y='347'>+</text><text x='648' y='356'>+</text><text x='716' y='320'>+</text><text x='732' y='180'>+</text><text x='562' y='292'>+</text><text x='540' y='419'>+</text><text x='330' y='490'>+</text></g><g><rect x='40' y='83' width='140' height='34' fill='#000000' stroke='#aaaaaa' stroke-width='2'/><text x='110' y='104' text-anchor='middle' fill='#ffffff'>Snowpack and rain</text></g><g><rect x='216' y='83' width='140' height='34' fill='#000000' stroke='#aaaaaa' stroke-width='2'/><text x='286' y='104' text-anchor='middle' fill='#ffffff'>Streamflow</text></g><g><rect x='392' y='83' width='140' height='34' fill='#000000' stroke='#aaaaaa' stroke-width='2'/><text x='462' y='104' text-anchor='middle' fill='#ffffff'>Fish flows, habitat</text></g><g><rect x='568' y='83' width='140' height='34' fill='#000000' stroke='#aaaaaa' stroke-width='2'/><text x='638' y='104' text-anchor='middle' fill='#ffffff'>Trust between users</text></g><g><rect x='40' y='155' width='140' height='34' fill='#000000' stroke='#aaaaaa' stroke-width='2'/><text x='110' y='176' text-anchor='middle' fill='#ffffff'>Runoff captured</text></g><g><rect x='216' y='155' width='140' height='34' fill='#000000' stroke='#aaaaaa' stroke-width='2'/><text x='286' y='176' text-anchor='middle' fill='#ffffff'>Water restrictions</text></g><g><rect x='392' y='155' width='140' height='34' fill='#000000' stroke='#aaaaaa' stroke-width='2'/><text x='462' y='176' text-anchor='middle' fill='#ffffff'>Purveyor supply</text></g><g><rect x='40' y='227' width='140' height='34' fill='#ba0319' stroke='#ffffff' stroke-width='2'/><text x='110' y='248' text-anchor='middle' font-weight='600' fill='#ffffff'>Dugout volume</text></g><g><rect x='216' y='227' width='140' height='34' fill='#ba0319' stroke='#ffffff' stroke-width='2'/><text x='286' y='248' text-anchor='middle' font-weight='600' fill='#ffffff'>Backup pumping</text></g><g><rect x='392' y='227' width='140' height='34' fill='#000000' stroke='#aaaaaa' stroke-width='2'/><text x='462' y='248' text-anchor='middle' fill='#ffffff'>Irrigation applied</text></g><g><rect x='568' y='227' width='140' height='34' fill='#ba0319' stroke='#ffffff' stroke-width='2'/><text x='638' y='248' text-anchor='middle' font-weight='600' fill='#ffffff'>Drip efficiency</text></g><g><rect x='40' y='299' width='140' height='34' fill='#000000' stroke='#aaaaaa' stroke-width='2'/><text x='110' y='320' text-anchor='middle' fill='#ffffff'>Evaporation</text></g><g><rect x='216' y='299' width='140' height='34' fill='#000000' stroke='#aaaaaa' stroke-width='2'/><text x='286' y='320' text-anchor='middle' fill='#ffffff'>Heat waves</text></g><g><rect x='392' y='299' width='140' height='34' fill='#000000' stroke='#aaaaaa' stroke-width='2'/><text x='462' y='320' text-anchor='middle' fill='#ffffff'>Soil moisture</text></g><g><rect x='568' y='299' width='140' height='34' fill='#000000' stroke='#aaaaaa' stroke-width='2'/><text x='638' y='320' text-anchor='middle' fill='#ffffff'>Farm income</text></g><g><rect x='216' y='371' width='140' height='34' fill='#000000' stroke='#aaaaaa' stroke-width='2'/><text x='286' y='392' text-anchor='middle' fill='#ffffff'>Crop water demand</text></g><g><rect x='392' y='371' width='140' height='34' fill='#000000' stroke='#aaaaaa' stroke-width='2'/><text x='462' y='392' text-anchor='middle' fill='#ffffff'>Tree health, yield</text></g><g><rect x='568' y='371' width='140' height='34' fill='#ba0319' stroke='#ffffff' stroke-width='2'/><text x='638' y='392' text-anchor='middle' font-weight='600' fill='#ffffff'>Storage investment</text></g><g><rect x='392' y='443' width='140' height='34' fill='#000000' stroke='#aaaaaa' stroke-width='2'/><text x='462' y='464' text-anchor='middle' fill='#ffffff'>Public funding</text></g>
+</svg>
+          <figcaption><b>System map, 19 elements and 28 causal links (Report 5).</b> Solid arrow: both change the same way. Dashed arrow: they change in opposite directions. Red boxes are the parts our design adds or strengthens. The dugout adds a second supply path that regional restrictions don't control.</figcaption>
+        </figure>
+      </div>
+
+      <div class="step">
+        <div class="dot">7</div>
+        <div class="step-head">
+          <h3>Plan: the licence, not the build, sets the date</h3>
+          <p class="kicker">A pilot on one orchard takes 24 weeks, January 11 to June 25, 2027, finishing before the July peak. Critical path analysis showed that stakeholder engagement and the water licence take 14 of those weeks. So engagement with the Syilx Okanagan Nation and water managers comes <i>before</i> the licence application, and the reserve level is agreed, not announced.</p>
+        </div>
+        <div style="display:grid;gap:1.25rem">
+          <figure class="fig diagram">
+            <svg style="max-width:640px;margin:0 auto" viewBox='0 70 760 710' role='img' aria-label='Activity-on-node network: tasks A, B, C, H, I, K, L, M form the 24-week critical path' font-size='13' font-family='Verdana, sans-serif'><defs><marker id='aon' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='6' markerHeight='6' orient='auto-start-reverse'><path d='M0 0L10 5L0 10z' fill='#aaaaaa'/></marker><marker id='aon-c' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='6' markerHeight='6' orient='auto-start-reverse'><path d='M0 0L10 5L0 10z' fill='#ba0319'/></marker></defs><g fill='none' stroke='#aaaaaa' stroke-width='1.25'><path d='M380 134L560 176' marker-end='url(#aon)'/><path d='M540 224L480 266' marker-end='url(#aon)'/><path d='M580 224L640 266' marker-end='url(#aon)'/><path d='M470 314V356' marker-end='url(#aon)'/><path d='M430 314L240 356' marker-end='url(#aon)'/><path d='M450 404L310 446' marker-end='url(#aon)'/><path d='M490 404L550 446' marker-end='url(#aon)'/><path d='M650 314V560H455' marker-end='url(#aon)'/><path d='M540 494L400 536' marker-end='url(#aon)'/></g><g fill='none' stroke='#ba0319' stroke-width='2.5'><path d='M380 134L200 176' marker-end='url(#aon-c)'/><path d='M200 224V266' marker-end='url(#aon-c)'/><path d='M200 314V356' marker-end='url(#aon-c)'/><path d='M210 404L280 446' marker-end='url(#aon-c)'/><path d='M300 494L370 536' marker-end='url(#aon-c)'/><path d='M380 584V626' marker-end='url(#aon-c)'/><path d='M380 674V716' marker-end='url(#aon-c)'/></g><g><rect x='305' y='86' width='150' height='48' fill='#ba0319' stroke='#ffffff' stroke-width='2'/><text x='380' y='106' text-anchor='middle' font-weight='600' fill='#ffffff'>A Site survey</text><text x='380' y='123' text-anchor='middle' font-size='11.5' fill='#dddddd'>2 wk · float 0</text></g><g><rect x='125' y='176' width='150' height='48' fill='#ba0319' stroke='#ffffff' stroke-width='2'/><text x='200' y='196' text-anchor='middle' font-weight='600' fill='#ffffff'>B Engagement</text><text x='200' y='213' text-anchor='middle' font-size='11.5' fill='#dddddd'>4 wk · float 0</text></g><g><rect x='485' y='176' width='150' height='48' fill='#000000' stroke='#aaaaaa' stroke-width='2'/><text x='560' y='196' text-anchor='middle' font-weight='600' fill='#ffffff'>D Detailed design</text><text x='560' y='213' text-anchor='middle' font-size='11.5' fill='#dddddd'>3 wk · float 3</text></g><g><rect x='125' y='266' width='150' height='48' fill='#ba0319' stroke='#ffffff' stroke-width='2'/><text x='200' y='286' text-anchor='middle' font-weight='600' fill='#ffffff'>C Licence</text><text x='200' y='303' text-anchor='middle' font-size='11.5' fill='#dddddd'>10 wk · float 0</text></g><g><rect x='395' y='266' width='150' height='48' fill='#000000' stroke='#aaaaaa' stroke-width='2'/><text x='470' y='286' text-anchor='middle' font-weight='600' fill='#ffffff'>E Funding, quotes</text><text x='470' y='303' text-anchor='middle' font-size='11.5' fill='#dddddd'>6 wk · float 3</text></g><g><rect x='575' y='266' width='150' height='48' fill='#000000' stroke='#aaaaaa' stroke-width='2'/><text x='650' y='286' text-anchor='middle' font-weight='600' fill='#ffffff'>G Bench build</text><text x='650' y='303' text-anchor='middle' font-size='11.5' fill='#dddddd'>4 wk · float 11</text></g><g><rect x='125' y='356' width='150' height='48' fill='#ba0319' stroke='#ffffff' stroke-width='2'/><text x='200' y='376' text-anchor='middle' font-weight='600' fill='#ffffff'>H Dugout, intake</text><text x='200' y='393' text-anchor='middle' font-size='11.5' fill='#dddddd'>2 wk · float 0</text></g><g><rect x='395' y='356' width='150' height='48' fill='#000000' stroke='#aaaaaa' stroke-width='2'/><text x='470' y='376' text-anchor='middle' font-weight='600' fill='#ffffff'>F Procurement</text><text x='470' y='393' text-anchor='middle' font-size='11.5' fill='#dddddd'>4 wk · float 3</text></g><g><rect x='215' y='446' width='150' height='48' fill='#ba0319' stroke='#ffffff' stroke-width='2'/><text x='290' y='466' text-anchor='middle' font-weight='600' fill='#ffffff'>I Tank and pump</text><text x='290' y='483' text-anchor='middle' font-size='11.5' fill='#dddddd'>2 wk · float 0</text></g><g><rect x='485' y='446' width='150' height='48' fill='#000000' stroke='#aaaaaa' stroke-width='2'/><text x='560' y='466' text-anchor='middle' font-weight='600' fill='#ffffff'>J Drip, sensors</text><text x='560' y='483' text-anchor='middle' font-size='11.5' fill='#dddddd'>2 wk · float 3</text></g><g><rect x='305' y='536' width='150' height='48' fill='#ba0319' stroke='#ffffff' stroke-width='2'/><text x='380' y='556' text-anchor='middle' font-weight='600' fill='#ffffff'>K Integration</text><text x='380' y='573' text-anchor='middle' font-size='11.5' fill='#dddddd'>1 wk · float 0</text></g><g><rect x='305' y='626' width='150' height='48' fill='#ba0319' stroke='#ffffff' stroke-width='2'/><text x='380' y='646' text-anchor='middle' font-weight='600' fill='#ffffff'>L Commissioning</text><text x='380' y='663' text-anchor='middle' font-size='11.5' fill='#dddddd'>2 wk · float 0</text></g><g><rect x='305' y='716' width='150' height='48' fill='#ba0319' stroke='#ffffff' stroke-width='2'/><text x='380' y='736' text-anchor='middle' font-weight='600' fill='#ffffff'>M Handover</text><text x='380' y='753' text-anchor='middle' font-size='11.5' fill='#dddddd'>1 wk · float 0</text></g>
+</svg>
+            <figcaption><b>Activity-on-node network (Report 5).</b> Red: the critical path A&rarr;B&rarr;C&rarr;H&rarr;I&rarr;K&rarr;L&rarr;M, every task with zero float.</figcaption>
+          </figure>
+          <figure class="fig">
+            <div class="gantt" id="gantt"></div>
+            <div class="legend">
+              <span style="--c:var(--red)">Critical path</span>
+              <span style="--c:var(--gray)">Has float (dotted tail)</span>
+            </div>
+            <figcaption><b>Schedule, weeks 0&ndash;24.</b> Design, funding, procurement and drip install share 3 weeks of float; the controller bench build has 11.</figcaption>
+          </figure>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ VIDEO ============ -->
+<section id="video">
+  <div class="wrap">
+    <p class="eyebrow">See it working</p>
+    <h2>The four-and-a-half-minute version</h2>
+    <div class="grid-2">
+      <figure class="fig">
+        <!-- Replace the slot with:
+        <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/VIDEO_ID" title="Team 1 project video" allowfullscreen></iframe></div> -->
+        <div class="media-slot">Video slot: embed the Team 1 project video (YouTube, unlisted).</div>
+        <figcaption><b>Team 1 project video.</b> Blender animation following water from the dugout to the roots, then the pump stopping at the reserve line.</figcaption>
+      </figure>
+      <figure class="fig">
+        <div class="media-slot">Image or GIF slot: Blender render of the pump stopping at the minimum-level marker, with the "PUMP STOPPED: DUGOUT AT MINIMUM LEVEL" alert.<br>Save as images/pump-stop.gif</div>
+        <figcaption><b>The safeguard.</b> When the dugout reaches its reserve line, the pump stops. The operator can always switch it off, but nobody can switch it back on below the line.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ OUTCOMES, LIMITS, MY ROLE ============ -->
+<section id="outcomes">
+  <div class="wrap">
+    <p class="eyebrow">Outcomes and honest limits</p>
+    <h2>What it does, and what it can't</h2>
+    <div class="grid-3">
+      <div class="card"><h3>Environmental</h3><p style="margin:0">25% less irrigation water, and a withdrawal limit the hardware enforces. The reserve level is set with water managers and the Syilx Okanagan Nation.</p></div>
+      <div class="card"><h3>Economic</h3><p style="margin:0">Protects trees that take a decade to replace. B.C.'s Agriculture Water Infrastructure Program already funds on-farm storage like this.</p></div>
+      <div class="card"><h3>Social</h3><p style="margin:0">Gives family farms a way through water cuts without taking the water fish need. Alerts use words, icons and two languages.</p></div>
+    </div>
+    <div class="card" style="margin-top:1.25rem;border-color:var(--red)">
+      <h3>Limits</h3>
+      <ul style="margin:0;padding-left:1.2rem">
+        <li>It cannot create water. With no purveyor supply at all, the backup lasts about 23&ndash;27 days.</li>
+        <li>All testing so far is virtual. The next step is a bench prototype with real sensors.</li>
+        <li>No cost quotes yet, so affordability is unproven. Licensing is the biggest schedule risk.</li>
+      </ul>
+    </div>
+
+    <div class="panel" style="margin-top:2.5rem">
+      <div class="panel-title">My contribution</div>
+      <p>I wrote all of Report 5, the stage that turned a tested concept into a plan someone could build:</p>
+      <ul style="margin:0 0 1rem;padding-left:1.2rem">
+        <li><b>Implementation plan.</b> Broke the pilot into 13 tasks with roles and dependencies, and ran the critical path analysis that showed licensing, not construction, sets the finish date.</li>
+        <li><b>System analysis.</b> Mapped 19 elements and 5 feedback loops, which explained why the demand-only concepts could not be selected and why the reserve safeguard has to be absolute.</li>
+        <li><b>Life-cycle sustainability assessment.</b> Followed the system from materials to end of life and found its hotspots: pump energy, evaporation from the open dugout, and drip tubing replacement.</li>
+        <li><b>Inclusivity assessment.</b> Identified 8 groups the design could exclude and the response for each, from bilingual icon alerts and an offline controller to setting the reserve level with the Syilx Okanagan Nation before the licence application.</li>
+        <li><b>Model rerun.</b> Reran our supply model against 2026's real cuts, which showed the original dugout fell short and led to deepening it to 6,000 m³.</li>
+      </ul>
+      <p style="margin:0;color:var(--gray);font-size:.9rem">Team 1, APSC 169 L2J: Geith Amum, Sadra Rahimyzadeh, Luke Olson, Abrar Tajwar Mashud.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Figures from Team 1's APSC 169 Reports 3&ndash;5. Drought facts: Okanagan Basin Water Board (May 28, 2026); Kelowna Capital News (July 10, 2026); Syilx Okanagan Nation media release (May 20, 2026); Province of B.C. (Sept. 8, 2025).</p>
+    <p style="margin:0"><a href="index.html">About me</a> &middot; <a href="reflection.html">Reflection</a></p>
+  </div>
+</footer>
+
+<script src="js/project.js"></script>
+</body>
+</html>
