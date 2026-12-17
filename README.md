@@ -4,13 +4,12 @@ Static site for GitHub Pages. No build step.
 
 - `index.html`: About Me
 - `project.html`: design project entry (single page, all content)
-- `reflection.html`: video reflection
 - `css/style.css`, `js/project.js`: shared styles and the project page's interactive figures
 - `images/`: put photos, GIFs and renders here
 
 ## Before submitting
 
-Search the HTML for `todo`, `media-slot` and `[` to find every placeholder.
+Search the HTML for `media-slot` to find the remaining image placeholder.
 
 ## Publish on GitHub Pages
 
