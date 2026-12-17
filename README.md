@@ -9,7 +9,6 @@ Static site for GitHub Pages. No build step.
 
 ## Before submitting
 
-Search the HTML for `media-slot` to find the remaining image placeholder.
 
 ## Publish on GitHub Pages
 
