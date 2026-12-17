@@ -240,21 +240,21 @@ hbars("tank-chart", [
 (function gantt() {
   // [id, task, ES, duration, float]
   const T = [
-    ["A", "Site survey and water balance", 0, 2, 0],
-    ["B", "Stakeholder engagement, reserve level", 2, 4, 0],
-    ["C", "Water licence and authorization", 6, 10, 0],
-    ["D", "Detailed design", 2, 3, 3],
-    ["E", "Funding application and quotes", 5, 6, 3],
-    ["F", "Procurement", 11, 4, 3],
-    ["G", "Controller build and bench test", 5, 4, 11],
-    ["H", "Dugout deepening and intake", 16, 2, 0],
-    ["I", "Tank, pump, pipework, meter", 18, 2, 0],
-    ["J", "Drip lines and soil sensors", 15, 2, 3],
-    ["K", "Controller installation", 20, 1, 0],
-    ["L", "Commissioning and field tests", 21, 2, 0],
-    ["M", "Operator training and handover", 23, 1, 0],
+    ["1.1.1", "Site survey and water balance", 0, 2, 0],
+    ["1.1.2", "Detailed design and drawings", 2, 3, 6],
+    ["1.2.1", "Engagement, agreed reserve level", 2, 6, 0],
+    ["1.2.2", "Water licence and authorization", 8, 16, 0],
+    ["1.2.3", "Funding application and approval", 5, 10, 6],
+    ["1.3.1", "Procurement", 15, 4, 6],
+    ["1.3.2", "Controller build and bench test", 5, 4, 18],
+    ["1.3.3", "Dugout deepening and intake", 24, 1, 0],
+    ["1.3.4", "Tank, pump, pipework, meter", 25, 2, 0],
+    ["1.3.5", "Drip lines and soil sensors", 19, 1, 7],
+    ["1.4.1", "Controller installation", 27, 1, 0],
+    ["1.4.2", "Commissioning and field tests", 28, 2, 0],
+    ["1.4.3", "Operator training and handover", 30, 1, 0],
   ];
-  const pct = (v) => (v / 24 * 100) + "%";
+  const pct = (v) => (v / 31 * 100) + "%";
   document.getElementById("gantt").innerHTML = T.map(([id, name, es, d, f]) =>
     `<div class="g-row"><span><b>${id}</b> ${name}</span><div class="g-track">` +
     `<div class="g-bar ${f === 0 ? "crit" : ""}" style="left:${pct(es)};width:${pct(d)}" title="${name}: weeks ${es}–${es + d}, float ${f}"></div>` +
